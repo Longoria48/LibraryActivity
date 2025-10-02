@@ -8,11 +8,11 @@ namespace LibraryActivity
 {
     internal class Book
     {
-        private string title;
-        private string author;
-        private string genre;
-        private bool goodCondition;
-        private bool isCheckedOut;
+        protected string title;
+        protected string author;
+        protected string genre;
+        protected bool goodCondition;
+        protected bool isCheckedOut;
         
         public Book()
         {
@@ -32,7 +32,7 @@ namespace LibraryActivity
             goodCondition = curCondition;
             isCheckedOut = curIsCheckedOut;
         }
-
+        #region GettersSetters
         //Getters and Setters
         public string Title
         {
@@ -61,6 +61,39 @@ namespace LibraryActivity
             //Return and set condition of book
             get { return isCheckedOut; }
             set { isCheckedOut = value; }
+        }
+        #endregion
+    }
+
+    //Derived class (child)
+    class CoverType : Book
+    {
+        public bool hardCover = false; //New attribute: hard cover or paperback
+    }
+
+    //Derived class
+    class EBook : Book 
+    {
+        protected int audioLength = 3; //New attribute: length of audio book in hours
+        public string NarratorGender = "Male";
+        public string NarratorName = "John";
+
+        public int AudioLength
+        {
+            get { return audioLength; }
+            set { audioLength = value; }
+        }
+    }
+
+    class Magazine : Book
+    {
+        public int issueNumber = 1; //New attribute: issue number of magazine
+        public string monthIssue = "December"; //New attribute: month of magazine issue
+        public string publisher = "Unknown Publisher"; //New attribute: publisher of magazine
+
+        public void DisplayInfo()
+        {
+            Console.WriteLine($"Title: {title}, Issue Number: {issueNumber}, Month: {monthIssue}, Publisher: {publisher}");
         }
     }
 }
